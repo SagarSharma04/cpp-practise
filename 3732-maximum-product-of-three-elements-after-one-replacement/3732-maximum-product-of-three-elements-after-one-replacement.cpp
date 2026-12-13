@@ -3,7 +3,7 @@ public:
     long long maxProduct(vector<int>& nums) {
         int n = nums.size();
         long long f = 0;
-        long long s = nums[0];
+        long long s = 0;
         for(int i=0;i<n;i++){
             int x = abs(nums[i]);
             if(x > f){

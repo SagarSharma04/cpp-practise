@@ -8,13 +8,14 @@ public:
         }
         return ch;
     }
+
     string replaceDigits(string s) {
         int n = s.length();
         int x = 0;
         int i=1;
         while(i<n){
             x = s[i]-'0';
-            char ans = char(s[i-1]+x);
+            char ans = shift(s[i-1],x);
             s[i] = ans;
             i+=2;
         }

@@ -1,27 +1,21 @@
 class Solution {
 public:
     bool isHappy(int n) {
-        if(n>1 && n<=3){
-            return false;
-        }
-        unordered_map<int,int>m;
-        int i=0;
-        int ans = n;
+        unordered_set<int>s;
         while(n){
-            int x = n;
+            if(s.find(n) != s.end()){
+                return false;
+            }
+            s.insert(n);
             int sum=0;
-            while(x!=0){
-                int rem = x%10;
+            while(n!=0){
+                int rem = n%10;
                 sum += rem*rem;
-                x = x/10;
+                n = n/10;
             }
             if(sum==1){
                 return true;
             }
-            if(m.find(sum) != m.end()){
-                return false;
-            }
-            m[i++] = sum;
             n = sum;
         }
         return false;

@@ -1,20 +1,29 @@
 class Solution {
 public:
     bool isHappy(int n) {
-        if(n>1 && n<=9 && n!=7){
+        if(n>1 && n<=3){
             return false;
         }
-        if(n==1){
-            return true;
+        unordered_map<int,int>m;
+        int i=0;
+        int ans = n;
+        while(n){
+            int x = n;
+            int sum=0;
+            while(x!=0){
+                int rem = x%10;
+                sum += rem*rem;
+                x = x/10;
+            }
+            if(sum==1){
+                return true;
+            }
+            if(m.find(sum) != m.end()){
+                return false;
+            }
+            m[i++] = sum;
+            n = sum;
         }
-        int sum=0;
-        int dig = n;
-        while(dig>0){
-            int x = dig%10;
-            sum += x*x;
-            dig /= 10;
-        }
-        n = sum;
-        return isHappy(n);
+        return false;
     }
 };
